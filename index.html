@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Center Street Window Cleaning | Logan, UT Window &amp; Exterior Cleaning</title>
+<meta name="description" content="Streak-free window cleaning, gutter clearing, pressure washing, and more in Logan, Utah. Rated 4.9 by local homeowners. Call (435) 557-0736 for a free quote.">
+
+<!-- Preconnect for fast font load -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F6FAFC;
+    --bg-alt:#EAF3F7;
+    --ink:#0F2438;
+    --ink-soft:#3C5468;
+    --accent:#2F9FCE;
+    --accent-deep:#1B6E92;
+    --sun:#FFB627;
+    --sun-deep:#E89A0C;
+    --line:#D3E4EC;
+    --white:#FFFFFF;
+    --radius:14px;
+    --shadow: 0 12px 30px -12px rgba(15,36,56,0.18);
+    --maxw:1160px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    margin:0 0 .5em;
+    line-height:1.1;
+  }
+  p{margin:0 0 1em;color:var(--ink-soft);}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{padding:96px 0;}
+  @media (max-width:768px){section{padding:64px 0;}}
+
+  /* ---------- Reveal / motion ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* Signature "squeegee streak" underline — draws itself when in view */
+  .streak{
+    position:relative;
+    display:inline-block;
+    padding-bottom:14px;
+  }
+  .streak::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    height:4px;
+    width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--sun));
+    border-radius:4px;
+    transition:width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .streak.is-visible::after{width:72px;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    padding:14px 26px;
+    border-radius:999px;
+    text-decoration:none;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--sun);
+    color:var(--ink);
+    box-shadow:0 10px 24px -8px rgba(255,182,39,0.55);
+  }
+  .btn-primary:hover{background:var(--sun-deep);}
+  .btn-outline{
+    background:transparent;
+    border-color:rgba(255,255,255,0.55);
+    color:var(--white);
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.12);}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--accent-deep);
+    color:var(--accent-deep);
+  }
+  .btn-ghost:hover{background:var(--accent-deep);color:var(--white);}
+  .btn-sm{padding:10px 18px;font-size:14px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(246,250,252,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+    max-width:var(--maxw);margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces',serif;
+    font-weight:600;font-size:19px;
+    text-decoration:none;color:var(--ink);
+  }
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+    position:relative;flex-shrink:0;
+    overflow:hidden;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;
+    width:150%;height:6px;
+    background:rgba(255,255,255,0.85);
+    top:38%;left:-50%;
+    transform:rotate(-28deg);
+    border-radius:3px;
+  }
+  .nav-links{
+    display:flex;gap:30px;list-style:none;margin:0;padding:0;
+    font-size:15px;font-weight:500;
+  }
+  .nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .2s ease;}
+  .nav-links a:hover{color:var(--accent-deep);}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .nav-phone{
+    display:flex;align-items:center;gap:8px;
+    font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);
+  }
+  .nav-toggle{
+    display:none;background:none;border:none;cursor:pointer;
+    width:40px;height:40px;position:relative;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:"";position:absolute;left:9px;width:22px;height:2px;background:var(--ink);
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle span{top:19px;}
+  .nav-toggle span::before{top:-7px;}
+  .nav-toggle span::after{top:7px;}
+  .nav-toggle.open span{background:transparent;}
+  .nav-toggle.open span::before{transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span::after{transform:translateY(-7px) rotate(-45deg);}
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;top:66px;left:0;right:0;
+      background:var(--white);
+      flex-direction:column;gap:0;
+      max-height:0;overflow:hidden;
+      transition:max-height .35s ease;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-links.open{max-height:340px;}
+    .nav-links li{border-top:1px solid var(--line);}
+    .nav-links a{display:block;padding:16px 24px;}
+    .nav-toggle{display:block;}
+    .nav-phone span.label{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    margin-top:66px;
+    padding:120px 0 90px;
+    background:linear-gradient(180deg,var(--ink) 0%, #163751 60%, var(--accent-deep) 130%);
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero .container{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+  }
+  @media (max-width:900px){
+    .hero .container{grid-template-columns:1fr;text-align:center;}
+    .hero-cta-row{justify-content:center;}
+    .hero-badges{justify-content:center;}
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sun);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(34px,5vw,54px);
+    font-weight:600;
+    margin-bottom:20px;
+  }
+  .hero h1 em{font-style:italic;color:var(--sun);}
+  .hero p.lead{
+    color:rgba(255,255,255,0.85);
+    font-size:18px;max-width:520px;
+  }
+  .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;}
+  .hero-badges{
+    display:flex;gap:22px;margin-top:44px;flex-wrap:wrap;
+  }
+  .hero-badge{display:flex;align-items:center;gap:10px;}
+  .hero-badge .num{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--sun);}
+  .hero-badge .cap{font-size:13px;color:rgba(255,255,255,0.75);max-width:120px;}
+
+  /* Signature squeegee-wipe reveal panel */
+  .hero-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:20px;
+    overflow:hidden;
+    background:var(--bg-alt);
+    box-shadow:var(--shadow);
+  }
+  .stage-frame{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:10px;
+    opacity:0;
+    transition:opacity 1.1s ease;
+    color:var(--ink-soft);text-align:center;padding:20px;
+  }
+  .stage-frame.is-active{opacity:1;}
+  .stage-frame img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  }
+  .stage-frame.placeholder{
+    background:repeating-linear-gradient(135deg,#dbeaf1,#dbeaf1 12px,#e8f2f6 12px,#e8f2f6 24px);
+  }
+  .stage-frame svg{width:46px;height:46px;opacity:.55;}
+  .stage-frame span.cap{font-size:13px;font-weight:600;letter-spacing:.02em;}
+  .stage-chip{
+    position:absolute;top:16px;left:16px;z-index:5;
+    background:rgba(15,36,56,0.72);
+    color:var(--white);
+    font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+    backdrop-filter:blur(4px);
+  }
+  .stage-dots{
+    position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;
+    display:flex;gap:8px;
+  }
+  .stage-dots span{
+    width:7px;height:7px;border-radius:50%;
+    background:rgba(255,255,255,0.45);
+    transition:background .3s ease, transform .3s ease;
+  }
+  .stage-dots span.is-active{background:var(--sun);transform:scale(1.25);}
+  @media (prefers-reduced-motion: reduce){
+    .stage-frame{transition:none;}
+  }
+
+  /* ---------- Section headers ---------- */
+  .kicker{
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-deep);margin-bottom:10px;display:block;
+  }
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);font-weight:600;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:center;max-width:760px;margin:0 auto;}
+  .photo-placeholder{
+    border-radius:var(--radius);
+    background:var(--bg-alt);
+    border:1.5px dashed var(--accent);
+    aspect-ratio:1/1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:var(--accent-deep);text-align:center;padding:20px;
+  }
+  .photo-placeholder svg{width:38px;height:38px;opacity:.7;}
+  .photo-placeholder span{font-size:13px;font-weight:600;max-width:200px;}
+  .about-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;
+  }
+  .about-stats div{
+    background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 14px;text-align:center;
+  }
+  .about-stats .num{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--accent-deep);}
+  .about-stats .cap{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  @media (max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:transparent;
+  }
+  .service-icon{
+    width:46px;height:46px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .service-icon svg{width:24px;height:24px;stroke:var(--white);}
+  .service-card h3{font-size:19px;margin-bottom:8px;}
+  .service-card p{font-size:14.5px;margin-bottom:14px;}
+  .service-card a{
+    font-size:13.5px;font-weight:700;color:var(--accent-deep);text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- Why choose us ---------- */
+  .why{
+    background:var(--bg-alt);
+  }
+  .why-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+  }
+  @media (max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{
+    text-align:left;
+  }
+  .why-num{
+    font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:var(--accent);
+    -webkit-text-stroke:1px var(--accent-deep);
+    margin-bottom:10px;
+  }
+  .why-card h4{font-size:17px;margin-bottom:6px;}
+  .why-card p{font-size:14px;}
+
+  /* ---------- Testimonials ---------- */
+  .testimonial-note{
+    font-size:13px;color:var(--ink-soft);
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 16px;
+    display:inline-block;
+    margin-bottom:36px;
+  }
+  .testimonial-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  @media (max-width:900px){.testimonial-grid{grid-template-columns:1fr;}}
+  .testimonial-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;position:relative;
+  }
+  .stars{color:var(--sun);font-size:15px;margin-bottom:14px;letter-spacing:2px;}
+  .testimonial-card p.quote{font-style:italic;color:var(--ink);font-size:15px;}
+  .testimonial-who{
+    display:flex;align-items:center;gap:10px;margin-top:18px;
+  }
+  .avatar{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--sun));
+    flex-shrink:0;
+  }
+  .testimonial-who .name{font-weight:700;font-size:14px;}
+  .testimonial-who .loc{font-size:12.5px;color:var(--ink-soft);}
+  .sample-tag{
+    font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent-deep);background:var(--bg-alt);
+    padding:3px 8px;border-radius:6px;margin-left:auto;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:linear-gradient(180deg,var(--ink), var(--accent-deep));
+    color:var(--white);
+  }
+  .contact .section-head h2{color:var(--white);}
+  .contact .section-head p{color:rgba(255,255,255,0.8);}
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;
+  }
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;}
+  .contact-list li{display:flex;gap:16px;align-items:flex-start;}
+  .contact-list .ic{
+    width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,0.12);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .contact-list .ic svg{width:20px;height:20px;stroke:var(--sun);}
+  .contact-list .t-label{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.65);margin-bottom:2px;}
+  .contact-list .t-value{font-weight:600;font-size:16px;}
+  .contact-list a{text-decoration:none;color:var(--white);}
+
+  .quote-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:var(--radius);
+    padding:30px;
+    backdrop-filter:blur(4px);
+  }
+  .quote-card h3{color:var(--white);font-size:22px;margin-bottom:10px;}
+  .quote-card p{color:rgba(255,255,255,0.8);font-size:14.5px;}
+  .quote-card .btn-primary{width:100%;justify-content:center;margin-top:16px;}
+
+  /* ---------- Map ---------- */
+  .map-wrap{
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .map-placeholder{
+    aspect-ratio:16/7;
+    background:
+      linear-gradient(rgba(47,159,206,0.08),rgba(47,159,206,0.08)),
+      repeating-linear-gradient(0deg,#e4eef3,#e4eef3 39px,#d3e4ec 40px),
+      repeating-linear-gradient(90deg,#e4eef3,#e4eef3 39px,#d3e4ec 40px);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+    color:var(--ink-soft);text-align:center;padding:20px;
+    position:relative;
+  }
+  .map-placeholder svg{width:40px;height:40px;color:var(--accent-deep);}
+  .map-pin{
+    width:16px;height:16px;background:var(--sun);border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    box-shadow:0 0 0 6px rgba(255,182,39,0.25);
+    margin-bottom:6px;
+  }
+  @media (min-width:601px){
+    .map-section .container{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:stretch;}
+  }
+  .map-info{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  }
+  .map-info h3{font-size:19px;}
+  .map-info .btn{width:fit-content;}
+
+  /* ---------- Sticky mobile call bar ---------- */
+  .sticky-call{
+    position:fixed;bottom:0;left:0;right:0;z-index:100;
+    background:var(--ink);
+    padding:12px 18px;
+    display:none;
+    align-items:center;justify-content:center;
+    box-shadow:0 -6px 20px rgba(0,0,0,0.15);
+  }
+  .sticky-call a{
+    color:var(--white);text-decoration:none;font-weight:700;font-size:15px;
+    display:flex;align-items:center;gap:8px;
+    background:var(--sun);color:var(--ink);
+    padding:12px 20px;border-radius:999px;width:100%;justify-content:center;
+  }
+  @media (max-width:768px){
+    .sticky-call{display:flex;}
+    body{padding-bottom:70px;}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);color:rgba(255,255,255,0.65);
+    padding:36px 0;font-size:13.5px;
+  }
+  footer .container{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  }
+  footer a{color:rgba(255,255,255,0.85);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand"><span class="brand-mark"></span>Center Street Window Cleaning</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+14355570736" class="nav-phone"><span class="label">Call now:</span> (435) 557-0736</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-text">
+      <span class="eyebrow">Logan, Utah · Locally Owned</span>
+      <h1>Streaks out.<br><em>Sunshine in.</em></h1>
+      <p class="lead">Center Street Window Cleaning brings the shine back to homes and businesses across Cache Valley — windows, gutters, siding, and more, handled by a crew that shows up on time and treats your property like their own.</p>
+      <div class="hero-cta-row">
+        <a href="tel:+14355570736" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (435) 557-0736
+        </a>
+        <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <span class="num">4.9★</span>
+          <span class="cap">average rating from local homeowners</span>
+        </div>
+        <div class="hero-badge">
+          <span class="num">146+</span>
+          <span class="cap">five-star reviews and counting</span>
+        </div>
+        <div class="hero-badge">
+          <span class="num">100%</span>
+          <span class="cap">satisfaction, every visit</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal" id="stageCarousel">
+      <span class="stage-chip" id="stageChip">Before</span>
+      <div class="stage-frame placeholder is-active" data-stage="Before">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="cap">Add a "before" photo<br>of a hazy window</span>
+      </div>
+      <div class="stage-frame" data-stage="During">
+        <img src="images/during-1.png" alt="Center Street technician cleaning a second-story window from a ladder platform">
+      </div>
+      <div class="stage-frame" data-stage="After">
+        <img src="images/team-after.png" alt="Center Street Window Cleaning team standing in front of a home with their service van">
+      </div>
+      <div class="stage-dots" id="stageDots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="kicker">About Us</span>
+      <h2 class="streak">A Cache Valley crew that shows up and shows off the results</h2>
+      <p>Center Street Window Cleaning was built on a simple idea: hire people who care, train them well, and never leave a job looking anything less than perfect. That approach has earned us a steady stream of neighbors referring neighbors across Logan and the surrounding valley.</p>
+      <p>We're not a call center dispatching strangers — we're a small, dedicated crew who answers the phone, remembers your address, and keeps you posted from the moment we schedule your visit to the moment we pack up the truck.</p>
+      <div class="about-stats">
+        <div><div class="num">4.9</div><div class="cap">Avg. Google Rating</div></div>
+        <div><div class="num">146+</div><div class="cap">Happy Reviews</div></div>
+        <div><div class="num">Local</div><div class="cap">Family Owned</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="kicker">What We Do</span>
+      <h2 class="streak">Full-service exterior cleaning, from the glass to the gutters</h2>
+      <p>Pick one service or bundle several — every job includes the same careful, detail-first approach.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18M12 3v18"/></svg></div>
+        <h3>Window Cleaning</h3>
+        <p>Interior and exterior glass, tracks, and sills cleaned streak-free with professional-grade tools and technique.</p>
+        <a href="tel:+14355570736">Call to book →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/></svg></div>
+        <h3>Hard Water Stain Removal</h3>
+        <p>Cloudy, mineral-etched glass restored to a clear finish — often saving customers the cost of a full replacement.</p>
+        <a href="tel:+14355570736">Call to book →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 2c-3 3-4 6-4 9a4 4 0 0 0 8 0c0-3-1-6-4-9z"/></svg></div>
+        <h3>Pressure &amp; Power Washing</h3>
+        <p>Siding, walkways, driveways, and decks refreshed without damaging the surfaces underneath.</p>
+        <a href="tel:+14355570736">Call to book →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10l8-6 8 6v10"/><path d="M4 20h16M9 20v-6h6v6"/></svg></div>
+        <h3>Gutter Cleaning</h3>
+        <p>Debris cleared and downspouts checked so water flows away from your home the way it's supposed to.</p>
+        <a href="tel:+14355570736">Call to book →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 8h4"/></svg></div>
+        <h3>Dryer Vent Cleaning</h3>
+        <p>Lint buildup removed to help your dryer run safer, faster, and more efficiently.</p>
+        <a href="tel:+14355570736">Call to book →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M8 21h8"/></svg></div>
+        <h3>Wasp Nest Removal</h3>
+        <p>Nests removed safely from eaves and window frames so your outdoor spaces stay usable all season.</p>
+        <a href="tel:+14355570736">Call to book →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="kicker">Why Choose Us</span>
+      <h2 class="streak">The details homeowners mention most</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">01</div>
+        <h4>Real people, real updates</h4>
+        <p>You'll talk to an actual person and know exactly when we're arriving — no vague windows, no guesswork.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">02</div>
+        <h4>Careful with your home</h4>
+        <p>Pets, plants, and furniture are treated with the same respect we'd want in our own homes.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">03</div>
+        <h4>Fair, upfront pricing</h4>
+        <p>You'll know the cost before we start — no surprise add-ons once the work is underway.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">04</div>
+        <h4>Trained to solve problems</h4>
+        <p>From stubborn hard-water spots to clogged vents, our crew knows how to fix it, not just clean around it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="kicker">Customer Testimonials</span>
+      <h2 class="streak">What neighbors are saying</h2>
+    </div>
+    <div style="text-align:center;">
+      <span class="testimonial-note">All three reviews below are real, verified Google reviews from Center Street customers.</span>
+    </div>
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card reveal" data-review-date="2026-02-28">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Center Street did the windows in our home, and my mother-in-law's home, which we're preparing to sell. They both look so good! Two windows we thought had popped seals and needed replacing turned out to just be years of hard water scale — Liam had them looking like new and saved us so much money. I love that I communicate with real people, and they keep me up-to-date every step of the way. Fantastic experience."</p>
+        <div class="testimonial-who">
+          <div class="avatar"></div>
+          <div><div class="name">Josi Kilpack-Limb</div><div class="loc">Local Guide · Google Review · <span class="review-age"></span></div></div>
+          <span class="sample-tag" style="background:var(--sun);color:var(--ink);">Verified</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" data-review-date="2026-05-29">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Liam was great! Got here right at the time promised. We didn't realize how dirty our windows actually were. Thanks for keeping us off the roof and cleaning our gutters as well — this'll be an annual call for us. Thank you so much!"</p>
+        <div class="testimonial-who">
+          <div class="avatar"></div>
+          <div><div class="name">Jenna Daniels</div><div class="loc">Local Guide · Google Review · <span class="review-age"></span></div></div>
+          <span class="sample-tag" style="background:var(--sun);color:var(--ink);">Verified</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" data-review-date="2026-03-29">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Liam did a great job and was very professional. We're lucky to find a company that provides great service at a fair price — that's hard to find. We had our dryer vent cleaned and are very grateful. I'd give them 10 stars if I could."</p>
+        <div class="testimonial-who">
+          <div class="avatar"></div>
+          <div><div class="name">Katy Roloff</div><div class="loc">Local Guide · Google Review · <span class="review-age"></span></div></div>
+          <span class="sample-tag" style="background:var(--sun);color:var(--ink);">Verified</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" style="color:var(--sun);">Get In Touch</span>
+      <h2>Ready for windows you don't have to think about?</h2>
+      <p>Give us a call and we'll walk through what your home needs — most quotes take less than five minutes on the phone.</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list reveal">
+        <li>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="t-label">Call or Text</div><a class="t-value" href="tel:+14355570736">(435) 557-0736</a></div>
+        </li>
+        <li>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="t-label">Visit / Mail</div><div class="t-value">130 S Main St, Ste 115, Logan, UT 84321</div></div>
+        </li>
+        <li>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><div class="t-label">Hours</div><div class="t-value">Open today · Closes 6 PM</div></div>
+        </li>
+        <li>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></div>
+          <div><div class="t-label">Online</div><a class="t-value" href="https://centerstreetwindows.com" target="_blank" rel="noopener">centerstreetwindows.com</a></div>
+        </li>
+      </ul>
+
+      <div class="quote-card reveal">
+        <h3>Request your free quote</h3>
+        <p>Tell us a little about your property and we'll call you back with a straightforward price — no pressure, no obligation.</p>
+        <a href="tel:+14355570736" class="btn btn-primary">Call (435) 557-0736 Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="container">
+    <div class="map-wrap reveal">
+      <div class="map-placeholder">
+        <div class="map-pin"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13 6-3m-6 3V7m6 10 5.447 2.724A1 1 0 0 0 21 18.618V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        <span>Google Maps embed placeholder<br>130 S Main St Ste 115, Logan, UT 84321</span>
+      </div>
+    </div>
+    <div class="map-info reveal">
+      <h3>Find us on Main Street</h3>
+      <p>Stop by, call ahead, or just book from wherever you are — we serve homes and businesses throughout Logan and Cache Valley.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=130+S+Main+St+Ste+115+Logan+UT+84321" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Center Street Window Cleaning. All rights reserved.</span>
+    <a href="tel:+14355570736">(435) 557-0736</a>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a href="tel:+14355570736">📞 Call Now — (435) 557-0736</a>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .streak');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Hero before/during/after stage carousel
+  const stageFrames = document.querySelectorAll('#stageCarousel .stage-frame');
+  const stageChip = document.getElementById('stageChip');
+  const stageDots = document.getElementById('stageDots');
+  if (stageFrames.length) {
+    stageFrames.forEach((_, i) => {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('is-active');
+      stageDots.appendChild(dot);
+    });
+    const dotEls = stageDots.querySelectorAll('span');
+    let stageIndex = 0;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      setInterval(() => {
+        stageFrames[stageIndex].classList.remove('is-active');
+        dotEls[stageIndex].classList.remove('is-active');
+        stageIndex = (stageIndex + 1) % stageFrames.length;
+        stageFrames[stageIndex].classList.add('is-active');
+        dotEls[stageIndex].classList.add('is-active');
+        stageChip.textContent = stageFrames[stageIndex].dataset.stage;
+      }, 2800);
+    }
+  }
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Live "time since review" — recalculates from today's date on every load,
+  // so the review ages stay accurate without manual updates.
+  function timeSince(dateStr) {
+    const then = new Date(dateStr + 'T00:00:00');
+    const now = new Date();
+    let months = (now.getFullYear() - then.getFullYear()) * 12 + (now.getMonth() - then.getMonth());
+    if (now.getDate() < then.getDate()) months--;
+    if (months <= 0) {
+      const days = Math.max(1, Math.round((now - then) / 86400000));
+      return days === 1 ? '1 day ago' : days + ' days ago';
+    }
+    if (months < 12) {
+      return months === 1 ? '1 month ago' : months + ' months ago';
+    }
+    const years = Math.floor(months / 12);
+    return years === 1 ? '1 year ago' : years + ' years ago';
+  }
+  document.querySelectorAll('[data-review-date]').forEach(card => {
+    const span = card.querySelector('.review-age');
+    if (span) span.textContent = timeSince(card.dataset.reviewDate);
+  });
+</script>
+
+</body>
+</html>
